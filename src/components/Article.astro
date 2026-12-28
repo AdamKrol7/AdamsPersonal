@@ -1,0 +1,22 @@
+---
+// The page layout shared by notes and projects: one column, text and pictures
+// stacked in the order they appear in the Markdown. Covers appear on tiles only.
+interface Props {
+  title: string;
+  meta: string[];
+  back: string;
+  standfirst?: string;
+}
+const { title, meta, back, standfirst } = Astro.props;
+---
+<article class="article">
+  <header class="cols top">
+    <h1>{title}</h1>
+    <p>{meta.join(', ')}</p>
+    <a href={back}>Back</a>
+  </header>
+  <div class="prose">
+    {standfirst && <p class="standfirst">{standfirst}</p>}
+    <slot />
+  </div>
+</article>

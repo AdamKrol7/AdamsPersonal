@@ -7,16 +7,19 @@ interface Props {
   label: string;
   href?: string;
   cover?: ImageMetadata;
+  cutout?: boolean; // object with no background: show all of it on the grey tile
   placeholder?: string;
+  lead?: boolean; // double-size tile
+  preview?: { cover: ImageMetadata; cutout?: boolean }[]; // small grid of covers instead of one
 }
-const { title, label, href, cover, placeholder } = Astro.props;
+const { title, label, href, cover, cutout, placeholder, lead, preview } = Astro.props;
 const Tag = href ? 'a' : 'div';
 ---
-<Tag class="piece rv" href={href}>
-  <div class="frame">
-    {cover
-      ? <Image src={cover} alt={title} widths={[480, 800, 1200]} sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 400px" />
-      : <div class="ph">{placeholder ?? label}</div>}
-  </div>
-  <div class="cap"><span class="t">{title}</span><span class="s mono">{label}</span></div>
+<Tag class:list={['piece', { lead, photo: preview || (cover && !cutout), cutout: cover && cutout }]} href={href}>
+  {preview
+    ? <div class="preview">{preview.map((p) => <Image src={p.cover} alt="" class={p.cutout ? 'whole' : undefined} widths={[240, 480]} sizes="(max-width: 860px) 25vw, 13vw" />)}</div>
+    : cover
+    ? <Image src={cover} alt="" widths={[480, 800, 1200, 1600]} sizes={lead ? '(max-width: 860px) 100vw, 50vw' : '(max-width: 860px) 50vw, 25vw'} />
+    : <div class="ph" aria-hidden="true">{placeholder ?? label}</div>}
+  <div class="cap"><span class="t">{title}</span><span class="s">{label}</span></div>
 </Tag>

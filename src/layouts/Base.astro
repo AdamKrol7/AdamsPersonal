@@ -1,79 +1,88 @@
 ---
 import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+import { Image } from 'astro:assets';
+import portrait from '../assets/wanderer.jpg';
 import { site } from '../site';
+import { getProjects } from '../content-helpers';
 
 interface Props {
   title?: string;
   description?: string;
-  active?: 'notes' | 'design';
 }
-const { title, description = 'Adam Krol — Engineer', active } = Astro.props;
+const { title, description = 'Adam Krol — Engineer' } = Astro.props;
+const name = site.name.join(' ');
 const fullTitle = title ? `${title} — Adam Krol` : 'Adam Krol';
+const projects = await getProjects();
 ---
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" transition:animate="none">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,400..700;1,100..125,400..700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet" />
+  <ClientRouter />
 </head>
 <body>
+<div class="shell">
 
-<nav class="nav">
-  <div class="nav-inner">
-    <a class="logo" href="/" aria-label="Adam Krol — home">AK</a>
-    <div class="nav-links">
-      <a href="/notes/" class={active === 'notes' ? 'active' : undefined}>Notes</a>
-      <a href="/design/" class={active === 'design' ? 'active' : undefined}>Design</a>
-      <button class="theme-toggle" type="button" aria-label="Toggle theme"></button>
+  <!-- Stays in place between pages, so the name and menu never reload. -->
+  <header class="side" transition:persist="side">
+    <div class="above">
+      <Image class="portrait" src={portrait} alt="Wanderer above the Sea of Fog, painting by Caspar David Friedrich" widths={[400, 640, 960]} sizes="(max-width: 860px) 100vw, 25vw" loading="eager" />
     </div>
-  </div>
-</nav>
-
-<slot />
-
-<footer class="footer">
-  <div class="wrap">
-    <a class="cta disp" href={`mailto:${site.email}`}>Get in touch</a>
-    <div class="row mono">
-      <span>&copy; {new Date().getFullYear()} Adam Krol</span>
-      <span style="display:flex;gap:22px;">
-        <a href={`mailto:${site.email}`}>Email</a>
-        {site.links.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.label}</a>)}
-      </span>
+    <p class="name"><a href="/">{name}</a></p>
+    <nav class="menu" aria-label="Main">
+      <button class="drop-toggle" type="button" aria-expanded="false" aria-controls="projects">Design</button>
+      <div class="drop" id="projects">
+        <ul>
+          {projects.map((p) => <li><a href={`/design/${p.id}/`}>{p.data.title}</a></li>)}
+          <li><a href="/design/">View all</a></li>
+        </ul>
+      </div>
+      <div><a href="/notes/">Notes</a></div>
+    </nav>
+    <div class="menu">
+      <div><a href={`mailto:${site.email}`}>Email</a></div>
+      {site.links.map((l) => <div><a href={l.href} target="_blank" rel="noopener">{l.label}</a></div>)}
     </div>
-  </div>
-</footer>
+  </header>
 
-<script is:inline>
-(function () {
-  var theme = 'dark';
-  var root = document.documentElement;
-  var btn = document.querySelector('.theme-toggle');
-  var moon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
-  var sun = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>';
-  function icon() { btn.innerHTML = theme === 'dark' ? sun : moon; }
-  btn.addEventListener('click', function () {
-    theme = theme === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', theme);
-    icon();
-  });
-  icon();
+  <script is:inline>
+  (function () {
+    if (window.__menu) return;
+    window.__menu = true;
+    var button = document.querySelector('.drop-toggle');
+    var small = window.matchMedia('(max-width: 860px)');
+    function open(yes) { button.setAttribute('aria-expanded', yes); }
 
-  function reveal() {
-    document.querySelectorAll('.rv:not(.in)').forEach(function (e) {
-      if (e.getBoundingClientRect().top < window.innerHeight * 0.95) e.classList.add('in');
-    });
-  }
-  window.addEventListener('scroll', reveal, { passive: true });
-  reveal();
-})();
-</script>
+    // Bold the current page, and keep the list open while looking at projects.
+    function update() {
+      var path = location.pathname.replace(/\/?$/, '/');
+      var inDesign = path.indexOf('/design/') === 0;
+      document.querySelectorAll('.side .menu a').forEach(function (a) {
+        var href = a.getAttribute('href');
+        var here = href === path || (href === '/notes/' && path.indexOf('/notes/') === 0);
+        if (here) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      });
+      button.classList.toggle('current', inDesign);
+      if (small.matches) open(false); else if (inDesign) open(true);
+    }
+    button.addEventListener('click', function () { open(button.getAttribute('aria-expanded') !== 'true'); });
+    document.addEventListener('astro:after-swap', update);
+    update();
+  })();
+  </script>
+
+  <main><slot /></main>
+
+</div>
 </body>
 </html>

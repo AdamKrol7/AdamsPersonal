@@ -5,28 +5,19 @@ import { getNotes, formatDate } from '../../content-helpers';
 
 const notes = await getNotes();
 ---
-<Base title="Notes" active="notes">
-<main class="wrap">
-
-  <header class="page-head">
-    <h1 class="disp">Notes</h1>
+<Base title="Notes">
+  <header class="cols head">
+    <h1>Notes</h1>
     <p class="lede">{site.notesLede}</p>
   </header>
 
-  {notes.length > 0 ? (
-    <ul class="notes">
-      {notes.map((n) => (
-        <li>
-          <a class="entry" href={`/notes/${n.id}/`}>
-            <span class="title">{n.data.title}</span>
-            <span class="date mono">{formatDate(n.data.date)}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  ) : (
-    <div class="notes-empty mono">First notes coming soon</div>
-  )}
-
-</main>
+  {notes.length > 0
+    ? notes.map((n) => (
+        <a class="cols entry" href={`/notes/${n.id}/`}>
+          <span>{formatDate(n.data.date)}</span>
+          <span class="title">{n.data.title}</span>
+          <span>{n.data.tag}</span>
+        </a>
+      ))
+    : <p>First notes coming soon</p>}
 </Base>

@@ -1,7 +1,7 @@
 ---
-import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Article from '../../components/Article.astro';
 import { getProjects } from '../../content-helpers';
 
 export async function getStaticPaths() {
@@ -12,18 +12,26 @@ export async function getStaticPaths() {
 const { project } = Astro.props;
 const { Content } = await render(project);
 const d = project.data;
+// Sample text, only when running locally, so an unwritten project shows its layout. Never published.
+const sample = import.meta.env.DEV && !project.body?.trim();
 ---
-<Base title={d.title} active="design">
-<main class="wrap">
-  <article class="article">
-    <div class="crumbs mono"><a href="/design/">&larr; Design</a><span>{d.label}</span></div>
-    <h1 class="disp">{d.title}</h1>
-    <div class="figure">
-      {d.cover
-        ? <Image src={d.cover} alt={d.title} widths={[720, 1440]} sizes="(max-width: 760px) 100vw, 720px" />
-        : <div class="ph">{d.placeholder ?? d.label}</div>}
-    </div>
-    <div class="body"><Content /></div>
-  </article>
-</main>
+<Base title={d.title} description={d.standfirst}>
+  <Article
+    title={d.title}
+    meta={[d.label]}
+    back="/design/"
+    standfirst={d.standfirst ?? (sample ? '[One sentence on what this is and why it mattered.]' : undefined)}
+  >
+    {sample ? (
+      <Fragment>
+        <p>[What this is, in a sentence or two.]</p>
+        <h2>The problem</h2>
+        <p>[What needed solving, and the limits you had to work within.]</p>
+        <div class="figure"><div class="ph">Second photo / CAD</div></div>
+        <p>[Explain this picture too. Each photo can have its own text under it.]</p>
+        <h2>The result</h2>
+        <p>[What happened, and what you would change.]</p>
+      </Fragment>
+    ) : <Content />}
+  </Article>
 </Base>

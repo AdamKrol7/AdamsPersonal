@@ -36,27 +36,34 @@ title: "Project title"
 label: "Build"          # company name or "Build"
 order: 12               # position on the Design page (lower = earlier)
 cover: ./cover.jpg
+# coverAlt: "What the photo shows"   # optional, read aloud by screen readers
+# cutout: true          # optional, for a PNG with no background: shows the whole object on grey
 # home: 3               # optional, show on the home page in that position
+# standfirst: "One-sentence summary at the top of the page."   # optional
 ---
 
-Optional: extra photos and a line or two for the project page.
+The cover shows on the tile only. To show it on the page too, add `![](./cover.jpg)`. The page works like a note: headings with `##`, lists with `-`.
 
 ![](./detail-1.jpg)
+
+Explain that photo here.
 ```
+
+Text and photos stack in one column, in the order you write them. Leave a blank line above and below each photo.
 
 ## Swap a placeholder for a real image
 
-Upload `cover.jpg` into the project's folder (for example `src/content/projects/combat-robot/`). Then open its `index.md` and change `# cover: ./cover.jpg` to `cover: ./cover.jpg` by deleting the `#`.
+Upload `cover.jpg` into the project's folder (for example `src/content/projects/competition-drone/`). Then open its `index.md` and change `# cover: ./cover.jpg` to `cover: ./cover.jpg` by deleting the `#`.
 
-Images are resized and compressed automatically. Upload the original, full-size photo. Tiles are cropped to a 4:5 portrait.
+Images are resized and compressed automatically. Upload the original, full-size photo. Tiles are cropped to a tall 2:3 portrait; the first tile on the home page is double size.
 
-## Edit name, role, links, or remove the "Soon" tile
+## Edit name, links, or remove the "Soon" tile
 
 `src/site.ts`
 
 ## Home page order
 
-The home grid shows every note or project that has `home:` set, sorted by that number, followed by an "Everything else" tile.
+The home grid shows every note or project that has `home:` set, sorted by that number, followed by an "Everything else" tile. That tile shows the covers of the first six projects that are not on the home page.
 
 ## Run locally (optional)
 

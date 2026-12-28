@@ -1,7 +1,6 @@
 // Everything about you that appears in the header and footer.
 export const site = {
   name: ['Adam', 'Krol'],
-  role: 'Engineer',
   email: 'adamkrol.rmeo@gmail.com',
   links: [
     { label: 'Instagram', href: 'https://www.instagram.com/adamkrol7/' },
