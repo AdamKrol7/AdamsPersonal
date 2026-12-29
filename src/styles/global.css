@@ -162,6 +162,15 @@ a.piece:hover .t { text-decoration: underline; text-underline-offset: 3px; }
 .entry { border-top: 1px solid #000; padding: 9px 0 26px; }
 .entry .title { font-weight: 700; }
 
+/* email sign-up */
+.signup { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; max-width: 300px; margin-top: 18px; font-size: var(--small); }
+.signup input[type="email"] { flex: 1; min-width: 0; padding: 5px 0; border: 0; border-bottom: 1px solid #000; border-radius: 0; background: none; color: inherit; font: inherit; }
+.signup input::placeholder { color: var(--muted); opacity: 1; }
+.signup button { padding: 5px 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 700; text-transform: uppercase; cursor: pointer; }
+.signup button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.signup button:disabled { opacity: .4; }
+.signup .status { flex-basis: 100%; min-height: 1.4em; margin-top: 6px; }
+
 /* ---------- small screens ---------- */
 @media (max-width: 860px) {
   .shell { display: block; }
@@ -184,6 +193,7 @@ a.piece:hover .t { text-decoration: underline; text-underline-offset: 3px; }
   .article .top { gap: 0 var(--gap); padding: 6px 0 24px; }
   .article .top p { grid-row: 2; }
   .entry { gap: 2px; }
+  .signup input[type="email"] { font-size: 16px; } /* smaller text makes iPhones zoom in */
   .prose { font-size: 16px; }
   .prose h2 { font-size: 18px; margin-top: 36px; }
   .prose img { margin: 24px auto; }

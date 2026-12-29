@@ -26,6 +26,10 @@ Write here. Headings with `##`, lists with `-`.
 
 To add images inside a note, upload them into the note's folder and reference them with `![](./file.jpg)`.
 
+## Email sign-ups
+
+The Notes page has a small sign-up form (`src/components/Signup.astro`). Netlify stores the addresses under Forms in the site's dashboard; form detection must be turned on there. Netlify only collects them, it does not send emails to the list.
+
 ## Add a Design tile
 
 Create `src/content/projects/project-name/index.md` and upload a `cover.jpg` into the same folder.

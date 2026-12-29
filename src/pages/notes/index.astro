@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Signup from '../../components/Signup.astro';
 import { site } from '../../site';
 import { getNotes, formatDate } from '../../content-helpers';
 
@@ -8,7 +9,10 @@ const notes = await getNotes();
 <Base title="Notes">
   <header class="cols head">
     <h1>Notes</h1>
-    <p class="lede">{site.notesLede}</p>
+    <div class="lede">
+      <p>{site.notesLede}</p>
+      <Signup />
+    </div>
   </header>
 
   {notes.length > 0
